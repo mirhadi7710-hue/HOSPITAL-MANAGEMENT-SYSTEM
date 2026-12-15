@@ -196,3 +196,12 @@ body::after {
     border-radius: 10px;
     font-size: 23px;
 }
+.records-label {
+    background: rgba(57,139,208,0.22);
+    color: #d6eaff;
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
