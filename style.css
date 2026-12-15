@@ -11,6 +11,7 @@ body {
     position: relative;
     background: #0d1f37;
 }
+
 body::before {
     content: "";
     position: fixed;
@@ -30,4 +31,59 @@ body::after {
     background: rgba(8, 22, 42, 0.55);
     z-index: -1;
     pointer-events: none;
+}
+.navbar {
+    background: rgba(8, 25, 47, 0.88);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    padding: 18px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    background: #398bd0;
+    color: white;
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: bold;
+}
+.logo h2 {
+    font-size: 21px;
+    color: white;
+}
+.logo p {
+    font-size: 12px;
+    color: #c3d5e9;
+    margin-top: 3px;
+}
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #e3edf8;
+    font-size: 14px;
+}
+.status-dot {
+    width: 9px;
+    height: 9px;
+    background: #43d69a;
+    border-radius: 50%;
+}
+.container {
+    width: 92%;
+    max-width: 1350px;
+    margin: 40px auto;
 }
