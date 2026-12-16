@@ -205,3 +205,110 @@ body::after {
     font-size: 12px;
     font-weight: 600;
 }
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+.full-width {
+    grid-column: span 2;
+}
+label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 9px;
+}
+input, select {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 7px;
+    background: rgba(5, 19, 36, 0.48);
+    color: #ffffff;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+input::placeholder {
+    color: #c1cfdf;
+}
+input:focus, select:focus {
+    border-color: #72baff;
+    background: rgba(5, 19, 36, 0.72);
+    box-shadow: 0 0 0 3px rgba(75,155,225,0.2);
+}
+select option {
+    background: #142d49;
+    color: white;
+}
+.add-btn {
+    background: #398bd0;
+    color: white;
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 13px 23px;
+    border-radius: 7px;
+    margin-top: 23px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.add-btn:hover {
+    background: #57a5e7;
+    transform: translateY(-1px);
+}
+.cancel-btn {
+    display: none;
+    background: rgba(255,255,255,0.12);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 13px 23px;
+    border-radius: 7px;
+    margin-top: 23px;
+    margin-left: 8px;
+    font-size: 14px;
+    cursor: pointer;
+}
+.cancel-btn:hover {
+    background: rgba(255,255,255,0.23);
+}
+.filter-container {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 7px;
+    padding: 0 13px;
+    background: rgba(5,19,36,0.48);
+    width: 380px;
+    max-width: 100%;
+}
+.search-box span {
+    font-size: 24px;
+    color: #d1e3f6;
+}
+.search-box input {
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    padding: 12px 0;
+}
+.search-box input:focus {
+    box-shadow: none;
+}
+#departmentFilter {
+    width: 220px;
+    cursor: pointer;
+}
