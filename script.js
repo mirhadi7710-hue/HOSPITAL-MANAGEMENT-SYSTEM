@@ -66,3 +66,134 @@ function displayPatients(data = patients) {
             row.appendChild(cell);
 
         });
+
+        let actionCell = document.createElement("td");
+
+        let actionButtons = document.createElement("div");
+        actionButtons.className = "action-buttons";
+
+
+        let editButton = document.createElement("button");
+
+        editButton.textContent = "Edit";
+        editButton.className = "edit-btn";
+
+        editButton.onclick = function() {
+            editPatient(patient.id);
+        };
+
+
+        let deleteButton = document.createElement("button");
+
+        deleteButton.textContent = "Delete";
+        deleteButton.className = "delete-btn";
+
+        deleteButton.onclick = function() {
+            deletePatient(patient.id);
+        };
+
+        actionButtons.appendChild(editButton);
+        actionButtons.appendChild(deleteButton);
+
+        actionCell.appendChild(actionButtons);
+        row.appendChild(actionCell);
+
+        patientList.appendChild(row);
+
+    });
+
+    totalPatients.textContent = patients.length;
+
+}
+
+form.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let patient = {
+
+        name: document.getElementById("name").value.trim(),
+
+        age: document.getElementById("age").value,
+
+        gender: document.getElementById("gender").value,
+
+        phone: document.getElementById("phone").value.trim(),
+
+        department: document.getElementById("department").value
+
+    };
+
+    if (editingPatientId === null) {
+
+
+        patient.id = Date.now();
+
+        patient.patientId = "PT-" + patient.id;
+
+        patient.registrationDate = new Date().toISOString();
+
+        patients.push(patient);
+
+        alert("Patient registered successfully!");
+
+    } else {
+
+
+        let index = patients.findIndex(function(p) {
+            return p.id === editingPatientId;
+        });
+
+        if (index !== -1) {
+
+            patients[index].name = patient.name;
+            patients[index].age = patient.age;
+            patients[index].gender = patient.gender;
+            patients[index].phone = patient.phone;
+            patients[index].department = patient.department;
+
+        }
+
+        alert("Patient updated successfully!");
+
+    }
+
+    savePatients();
+
+    form.reset();
+
+    cancelEdit();
+
+    applyFilters();
+
+});
+
+function editPatient(id) {
+
+    let patient = patients.find(function(p) {
+        return p.id === id;
+    });
+
+    if (!patient) {
+        return;
+    }
+
+    editingPatientId = id;
+
+    document.getElementById("name").value = patient.name;
+    document.getElementById("age").value = patient.age;
+    document.getElementById("gender").value = patient.gender;
+    document.getElementById("phone").value = patient.phone;
+    document.getElementById("department").value = patient.department;
+
+    formTitle.textContent = "Edit Patient Details";
+
+    submitBtn.textContent = "Update Patient";
+
+    cancelBtn.style.display = "inline-block";
+
+    document.querySelector(".form-section").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
