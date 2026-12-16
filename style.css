@@ -312,3 +312,137 @@ select option {
     width: 220px;
     cursor: pointer;
 }
+.table-container {
+    overflow-x: auto;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+th {
+    background: rgba(57,139,208,0.3);
+    color: #ffffff;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    padding: 15px 13px;
+    text-align: left;
+}
+td {
+    padding: 15px 13px;
+    border-bottom: 1px solid rgba(255,255,255,0.13);
+    font-size: 13px;
+    color: #e0eaf5;
+    text-align: left;
+}
+tbody tr:hover {
+    background: rgba(255,255,255,0.08);
+}
+.action-buttons {
+    display: flex;
+    gap: 7px;
+}
+.edit-btn {
+    background: rgba(57,139,208,0.2);
+    color: #9dceff;
+    border: 1px solid rgba(100,170,230,0.3);
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+}
+.edit-btn:hover {
+    background: #398bd0;
+    color: white;
+}
+.delete-btn {
+    background: rgba(220,53,69,0.2);
+    color: #ff9ca5;
+    border: 1px solid rgba(255,100,115,0.3);
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+}
+.delete-btn:hover {
+    background: #dc3545;
+    color: white;
+}
+footer {
+    background: rgba(8,25,47,0.9);
+    color: #d1dfed;
+    text-align: center;
+    padding: 23px;
+    font-size: 12px;
+    line-height: 1.8;
+    border-top: 1px solid rgba(255,255,255,0.12);
+}
+@media (max-width: 700px) {
+
+    .navbar {
+        padding: 15px 5%;
+    }
+
+    .nav-right {
+        font-size: 11px;
+    }
+
+    .container {
+        width: 92%;
+        margin: 25px auto;
+    }
+
+    .welcome h1 {
+        font-size: 22px;
+    }
+
+    .welcome p {
+        font-size: 12px;
+    }
+
+    .form-section,
+    .patient-section {
+        padding: 20px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: span 1;
+    }
+
+    .dashboard-label,
+    .records-label {
+        display: none;
+    }
+
+    .stats {
+        padding: 20px;
+    }
+
+    .section-heading h2 {
+        font-size: 17px;
+    }
+
+    .filter-container {
+        align-items: stretch;
+    }
+
+    .search-box,
+    #departmentFilter {
+        width: 100%;
+    }
+
+    .table-container table {
+        min-width: 1050px;
+    }
+
+    .cancel-btn {
+        margin-left: 0;
+    }
+}
