@@ -1,4 +1,10 @@
-
+const departments = [
+    "Cardiology",
+    "Neurology",
+    "Orthopedics",
+    "General Medicine",
+    "Pediatrics"
+];
 let patients = JSON.parse(localStorage.getItem("patients")) || [];
 
 const form = document.getElementById("patientForm");
@@ -103,7 +109,7 @@ function displayPatients(data = patients) {
     });
 
     totalPatients.textContent = patients.length;
-
+    updateDashboard();
 }
 
 form.addEventListener("submit", function(event) {
@@ -166,6 +172,8 @@ form.addEventListener("submit", function(event) {
 
     applyFilters();
 
+    location.hash = "#patients";
+
 });
 
 function editPatient(id) {
@@ -192,9 +200,7 @@ function editPatient(id) {
 
     cancelBtn.style.display = "inline-block";
 
-    document.querySelector(".form-section").scrollIntoView({
-        behavior: "smooth"
-    });
+    location.hash = "#register";
 
 }
 // Cancel Editing
@@ -263,6 +269,89 @@ search.addEventListener("input", function() {
 departmentFilter.addEventListener("change", function() {
     applyFilters();
 });
+function showPage(page) {
+    const allowedPages = ["dashboard", "patients", "register"];
 
+    if (!allowedPages.includes(page)) {
+        page = "dashboard";
+    }
+
+    document.querySelectorAll("[data-view]").forEach(function(view) {
+        view.hidden = view.dataset.view !== page;
+    });
+
+    document.querySelectorAll(".nav-link").forEach(function(link) {
+        link.classList.toggle("active", link.dataset.page === page);
+    });
+}
+
+window.addEventListener("hashchange", function() {
+    showPage(location.hash.slice(1));
+});
 savePatients();
 displayPatients();
+showPage(location.hash.slice(1) || "dashboard");
+function updateDashboard() {
+    const now = new Date();
+
+    document.getElementById("todayLabel").textContent =
+        now.toLocaleDateString();
+
+    const addedThisMonth = patients.filter(function(patient) {
+        const date = new Date(patient.registrationDate);
+
+        return date.getMonth() === now.getMonth() &&
+               date.getFullYear() === now.getFullYear();
+    }).length;
+
+    document.getElementById("monthPatients").textContent = addedThisMonth;
+
+    const departmentsWithPatients = departments.filter(function(department) {
+        return patients.some(function(patient) {
+            return patient.department === department;
+        });
+    });
+
+    document.getElementById("departmentCount").textContent =
+        departmentsWithPatients.length;
+
+    const summary = document.getElementById("departmentSummary");
+    summary.innerHTML = "";
+
+    departments.forEach(function(department) {
+        const count = patients.filter(function(patient) {
+            return patient.department === department;
+        }).length;
+
+        const row = document.createElement("p");
+        row.textContent = department + ": " + count + " patient(s)";
+        summary.appendChild(row);
+    });
+
+    const recentBody = document.getElementById("recentPatients");
+    recentBody.innerHTML = "";
+
+    const recentPatients = [...patients]
+        .sort(function(a, b) {
+            return new Date(b.registrationDate) -
+                   new Date(a.registrationDate);
+        })
+        .slice(0, 5);
+
+    document.getElementById("recentEmpty").hidden =
+        recentPatients.length > 0;
+
+    recentPatients.forEach(function(patient) {
+        const row = document.createElement("tr");
+
+        [patient.name, patient.department,
+         new Date(patient.registrationDate).toLocaleDateString()]
+            .forEach(function(value) {
+                const cell = document.createElement("td");
+                cell.textContent = value;
+                row.appendChild(cell);
+            });
+
+        recentBody.appendChild(row);
+    });
+}
