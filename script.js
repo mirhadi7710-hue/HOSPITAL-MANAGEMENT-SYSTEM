@@ -197,3 +197,72 @@ function editPatient(id) {
     });
 
 }
+// Cancel Editing
+function cancelEdit() {
+
+    editingPatientId = null;
+
+    form.reset();
+
+    formTitle.textContent = "Register New Patient";
+
+    submitBtn.textContent = "+ Register Patient";
+
+    cancelBtn.style.display = "none";
+
+}
+
+function deletePatient(id) {
+
+    if (confirm("Are you sure you want to delete this patient?")) {
+
+        patients = patients.filter(function(patient) {
+            return patient.id !== id;
+        });
+
+        savePatients();
+
+        if (editingPatientId === id) {
+            cancelEdit();
+        }
+
+        applyFilters();
+
+        alert("Patient deleted successfully!");
+
+    }
+
+}
+
+function applyFilters() {
+
+    let keyword = search.value.toLowerCase();
+
+    let selectedDepartment = departmentFilter.value;
+
+    let filteredPatients = patients.filter(function(patient) {
+
+        let matchesName = patient.name.toLowerCase().includes(keyword);
+
+        let matchesDepartment =
+            selectedDepartment === "" ||
+            patient.department === selectedDepartment;
+
+        return matchesName && matchesDepartment;
+
+    });
+
+    displayPatients(filteredPatients);
+
+}
+
+search.addEventListener("input", function() {
+    applyFilters();
+});
+
+departmentFilter.addEventListener("change", function() {
+    applyFilters();
+});
+
+savePatients();
+displayPatients();
